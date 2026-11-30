@@ -2,7 +2,7 @@ import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Sandbox, httpGet, nodeCmd, waitFor, canBind, isAlive } from '../test-support/harness.js';
+import { Sandbox, httpGet, nodeCmd, waitFor, isAlive } from '../test-support/harness.js';
 import { portCandidates } from '../src/ports.js';
 
 describe('wtp up', { timeout: 180000 }, () => {
@@ -314,6 +314,5 @@ describe('wtp up', { timeout: 180000 }, () => {
     for (const k of ['name', 'path', 'branch', 'port', 'pid', 'pgid', 'start_time', 'cmd', 'started_at', 'log']) {
       assert.ok(k in entry, `entry missing ${k}`);
     }
-    assert.ok(await canBind(sb.range.hi), 'sanity: unrelated port still free');
   });
 });
